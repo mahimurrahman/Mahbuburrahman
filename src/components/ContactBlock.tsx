@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+
 import { site } from '../content/site'
 
 // Contact — the conclusion of the film. Large whitespace, one primary CTA.
@@ -20,11 +20,6 @@ export default function ContactBlock() {
           Let’s talk <span aria-hidden="true">↗</span>
         </a>
       </div>
-      <p className="contact-elsewhere">
-        <Link to="/contact" className="text-link">
-          Contact page
-        </Link>
-      </p>
     </div>
   )
 }
