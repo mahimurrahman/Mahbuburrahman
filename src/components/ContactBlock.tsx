@@ -19,14 +19,6 @@ export default function ContactBlock() {
         <a className="contact-primary" href={`mailto:${site.email}`}>
           Let’s talk <span aria-hidden="true">↗</span>
         </a>
-        <a
-          href={site.links.linkedinServices.href}
-          target="_blank"
-          rel="noreferrer noopener"
-          className="text-link"
-        >
-          LinkedIn Services <span aria-hidden="true">↗</span>
-        </a>
       </div>
       <p className="contact-elsewhere">
         <Link to="/contact" className="text-link">
