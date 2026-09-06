@@ -1,5 +1,6 @@
+import SectionIndex from '../components/SectionIndex'
 import ServiceGroups from '../components/ServiceGroups'
-import ContactCTA from '../components/ContactCTA'
+import ContactBlock from '../components/ContactBlock'
 import { usePageTitle } from '../hooks/usePageTitle'
 
 export default function ServicesPage() {
@@ -8,18 +9,23 @@ export default function ServicesPage() {
   return (
     <>
       <div className="page-head container">
-        <h1>Services</h1>
+        <h1 className="page-title">Services</h1>
         <p className="page-lede">
-          Three areas of practice, built on nine years of corporate design work for a national
-          bank.
+          Five areas of practice, built on nine years of corporate design inside a national bank.
         </p>
       </div>
 
-      <section className="section container" style={{ paddingTop: 0 }} aria-label="Service groups">
+      <section className="section container" style={{ paddingTop: 0 }} aria-label="Services">
+        <SectionIndex number="03" label="Services" />
         <ServiceGroups />
       </section>
 
-      <ContactCTA />
+      <section className="contact-section" aria-label="Contact">
+        <div className="container">
+          <SectionIndex number="06" label="Contact" />
+          <ContactBlock />
+        </div>
+      </section>
     </>
   )
 }

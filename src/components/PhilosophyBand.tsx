@@ -1,23 +1,15 @@
-// Inverted full-bleed philosophy band. Statement is Mahbubur's own About line
-// from his LinkedIn profile (client-supplied source document) — not invented copy.
+// Inverted full-bleed philosophy band — the pause in the exhibition.
+// Statement is Mahbubur's own professional line (client-supplied source).
 export default function PhilosophyBand() {
   return (
-    <section className="philosophy-band" aria-labelledby="philosophy-label">
+    <section className="philosophy-band" aria-label="Philosophy">
       <div className="container philosophy-inner">
-        <p className="philosophy-marker" id="philosophy-label">
-          03 / Philosophy
-        </p>
+        <p className="philosophy-marker">04 / Philosophy</p>
         <blockquote className="philosophy-statement">
-          <span className="philosophy-tick" aria-hidden="true">
-            †
-          </span>
-          Creativity arises from the synergy of <em>logic</em> and <em>emotion</em>, forming an
-          infinite realm of human potential.
-          <span className="philosophy-tick" aria-hidden="true">
-            †
-          </span>
+          Creativity arises from the
+          <br />
+          synergy of <em>logic</em> and <em>emotion</em>.
         </blockquote>
-        <p className="philosophy-attribution">— Mahbubur Rahman, from his professional statement</p>
       </div>
     </section>
   )

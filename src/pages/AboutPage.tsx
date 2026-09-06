@@ -1,6 +1,6 @@
-import ExperienceTable from '../components/ExperienceTable'
-import ContactCTA from '../components/ContactCTA'
-import { site } from '../content/site'
+import SectionIndex from '../components/SectionIndex'
+import AboutContent from '../components/AboutContent'
+import ContactBlock from '../components/ContactBlock'
 import { usePageTitle } from '../hooks/usePageTitle'
 
 export default function AboutPage() {
@@ -10,38 +10,22 @@ export default function AboutPage() {
     <>
       <div className="page-head container">
         <p className="page-eyebrow" lang="bn">
-          {site.nameBengali}
+          মাহবুবুর রহমান
         </p>
-        <h1>About</h1>
+        <h1 className="page-title">About</h1>
       </div>
 
-      <section className="section container" style={{ paddingTop: 0 }} aria-label="Background">
-        <p className="about-intro">{site.aboutIntro}</p>
-
-        <ExperienceTable />
-
-        <div className="about-personal">
-          <h2>Personal work</h2>
-          <p>{site.personalInterest.text}</p>
-          <p>
-            <a
-              href={site.personalInterest.behanceProject}
-              target="_blank"
-              rel="noreferrer noopener"
-              className="text-link"
-            >
-              Bangla Typography on Behance <span aria-hidden="true">↗</span>
-            </a>
-          </p>
-        </div>
-
-        <p className="approval-note">
-          Factual background as supplied by Mahbubur; wording is a working draft pending his final
-          approval.
-        </p>
+      <section className="section container" style={{ paddingTop: 0 }} aria-label="Biography">
+        <SectionIndex number="05" label="About" />
+        <AboutContent />
       </section>
 
-      <ContactCTA />
+      <section className="contact-section" aria-label="Contact">
+        <div className="container">
+          <SectionIndex number="06" label="Contact" />
+          <ContactBlock />
+        </div>
+      </section>
     </>
   )
 }
