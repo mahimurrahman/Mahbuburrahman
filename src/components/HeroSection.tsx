@@ -151,7 +151,7 @@ export function HeroSection() {
         <h2 className="sr-only">Contact</h2>
 
         {/* Hire me */}
-        <div className="relative">
+        <div className="sm:relative">
           <button
             type="button"
             aria-expanded={openMenu === "hire"}
@@ -168,7 +168,7 @@ export function HeroSection() {
               id="hire-me-popover"
               role="dialog"
               aria-labelledby="hire-title"
-              className="absolute left-0 top-[44px] z-50 w-[308px] sm:w-[356px] rounded-[12px] border border-[var(--border-strong)] bg-[var(--bg-shell)] p-[15px] shadow-[0_20px_50px_rgba(0,0,0,0.22)] opacity-100"
+              className="absolute left-0 right-0 sm:right-auto top-[44px] z-50 w-full sm:w-[356px] max-w-[356px] rounded-[12px] border border-[var(--border-strong)] bg-[var(--bg-shell)] p-[15px] shadow-[0_20px_50px_rgba(0,0,0,0.22)] opacity-100"
             >
               <div className="flex items-start justify-between gap-[10px]">
                 <h3 id="hire-title" className="text-[14.5px] font-medium text-[var(--text-primary)] leading-[1.3]">
@@ -274,7 +274,7 @@ export function HeroSection() {
 
         {/* Social & Direct Contact Icons */}
         <div className="flex items-center gap-[2px] sm:gap-[4px] ml-[2px]">
-          <div className="relative">
+          <div className="sm:relative">
             <button
               type="button"
               aria-expanded={openMenu === "mail"}
@@ -292,7 +292,7 @@ export function HeroSection() {
                 id="mail-popover"
                 role="dialog"
                 aria-label="Email options"
-                className="absolute left-0 sm:left-auto sm:right-0 top-[42px] z-50 w-[256px] rounded-[12px] border border-[var(--border-strong)] bg-[var(--bg-shell)] p-[12px] shadow-[0_20px_50px_rgba(0,0,0,0.22)] opacity-100 space-y-[6px]"
+                className="absolute left-0 right-0 sm:left-auto sm:right-0 top-[44px] sm:top-[42px] z-50 w-full sm:w-[256px] max-w-[280px] rounded-[12px] border border-[var(--border-strong)] bg-[var(--bg-shell)] p-[12px] shadow-[0_20px_50px_rgba(0,0,0,0.22)] opacity-100 space-y-[6px]"
               >
                 <p className="text-[11.5px] font-mono text-[var(--text-muted)] px-[6px] truncate">
                   {SITE_PROFILE.email}
@@ -373,7 +373,7 @@ export function HeroSection() {
 
         <span className="h-[16px] w-[1px] bg-[var(--border-hairline)] mx-[2px]" aria-hidden="true" />
 
-        <div className="relative">
+        <div className="sm:relative">
           <button
             type="button"
             aria-expanded={openMenu === "call"}
@@ -391,7 +391,7 @@ export function HeroSection() {
               id="call-popover"
               role="dialog"
               aria-label="Call and WhatsApp options"
-              className="absolute right-0 sm:left-0 top-[42px] z-50 w-[256px] rounded-[12px] border border-[var(--border-strong)] bg-[var(--bg-shell)] p-[12px] shadow-[0_20px_50px_rgba(0,0,0,0.22)] opacity-100 space-y-[6px]"
+              className="absolute left-0 right-0 sm:right-auto top-[44px] sm:top-[42px] z-50 w-full sm:w-[256px] max-w-[280px] rounded-[12px] border border-[var(--border-strong)] bg-[var(--bg-shell)] p-[12px] shadow-[0_20px_50px_rgba(0,0,0,0.22)] opacity-100 space-y-[6px]"
             >
               <p className="text-[11.5px] font-mono text-[var(--text-muted)] px-[6px]">
                 {SITE_PROFILE.phoneDisplay}
