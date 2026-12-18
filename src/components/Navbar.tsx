@@ -95,6 +95,7 @@ export function Navbar({ isHome = false }: { isHome?: boolean }) {
             type="button"
             onClick={handleThemeClick}
             aria-label={theme === "dark" ? "Light theme" : "Dark theme"}
+            aria-pressed={theme === "dark"}
             title={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
             className="w-[32px] h-[32px] rounded-full inline-flex items-center justify-center text-[var(--text-primary)] hover:bg-[rgba(20,20,20,0.07)] dark:hover:bg-[rgba(255,255,255,0.1)] active:scale-[0.96] transition-[background-color,transform] duration-180 cursor-pointer shrink-0"
           >
@@ -112,6 +113,7 @@ export function Navbar({ isHome = false }: { isHome?: boolean }) {
             type="button"
             onClick={handleThemeClick}
             aria-label={theme === "dark" ? "Light theme" : "Dark theme"}
+            aria-pressed={theme === "dark"}
             className="w-[36px] h-[36px] rounded-full inline-flex items-center justify-center bg-[var(--bg-pill)] border border-[var(--border-hairline)] text-[var(--text-primary)] active:scale-95 transition-transform cursor-pointer"
           >
             {theme === "dark" ? (

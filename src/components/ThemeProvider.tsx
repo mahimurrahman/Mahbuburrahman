@@ -58,7 +58,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const toggleTheme = useCallback(
-    (origin?: { x: number; y: number }) => {
+    () => {
       const next: Theme = theme === "dark" ? "light" : "dark";
       const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       const doc = document as Document & {
@@ -70,18 +70,12 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
         return;
       }
 
-      const x = origin?.x ?? window.innerWidth / 2;
-      const y = origin?.y ?? 34;
-      const maxR = Math.hypot(
-        Math.max(x, window.innerWidth - x),
-        Math.max(y, window.innerHeight - y)
-      );
-      document.documentElement.style.setProperty("--theme-x", `${x}px`);
-      document.documentElement.style.setProperty("--theme-y", `${y}px`);
-      document.documentElement.style.setProperty("--theme-r", `${Math.ceil(maxR)}px`);
-
-      doc.startViewTransition(() => {
+      document.documentElement.classList.add("switching-theme");
+      const vt = doc.startViewTransition(() => {
         applyTheme(next);
+      });
+      vt.finished.finally(() => {
+        document.documentElement.classList.remove("switching-theme");
       });
     },
     [theme, applyTheme]

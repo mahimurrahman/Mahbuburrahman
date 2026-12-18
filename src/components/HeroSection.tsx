@@ -121,7 +121,7 @@ export function HeroSection() {
         {/* Availability + Live Dhaka Time */}
         <div className="flex md:flex-col items-center md:items-end justify-between gap-[8px] md:h-[96px] pt-[2px]">
           <div className="inline-flex items-center gap-[7px] text-[13px] font-medium text-[var(--text-primary)]">
-            <span className="w-[6px] h-[6px] rounded-full bg-[#2c7a4b]" aria-hidden="true" />
+            <span className="w-[6px] h-[6px] rounded-full bg-[var(--accent-green)]" aria-hidden="true" />
             <span>{SITE_PROFILE.availability}</span>
           </div>
           <div className="font-mono text-[12.5px] text-[var(--text-muted)] tabular-nums tracking-[-0.01em]">

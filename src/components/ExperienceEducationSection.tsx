@@ -65,17 +65,12 @@ export function ExperienceEducationSection() {
                   </div>
 
                   {exp.roles.length > 1 ? (
-                    <div className="mt-[8px] space-y-[9px] pl-[12px] border-l border-[var(--border-hairline)]">
+                    <div className="mt-[8px] space-y-[8px] pl-[12px] border-l border-[var(--border-hairline)]">
                       {exp.roles.map((r) => (
                         <div key={r.title}>
-                          <div className="flex flex-wrap items-baseline justify-between gap-x-[12px] gap-y-[1px]">
-                            <p className="text-[13.5px] font-medium text-[var(--text-primary)] leading-[1.35]">
-                              {r.title}
-                            </p>
-                            <span className="text-[12px] text-[var(--text-muted)]">
-                              {r.period}
-                            </span>
-                          </div>
+                          <p className="text-[13.5px] font-medium text-[var(--text-primary)] leading-[1.35]">
+                            {r.title}
+                          </p>
                           <p className="mt-[1px] text-[12.5px] text-[var(--text-muted)]">
                             {exp.employmentType} · {r.location}
                           </p>

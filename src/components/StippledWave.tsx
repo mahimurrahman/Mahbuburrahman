@@ -10,14 +10,14 @@ export function StippledWave({ position }: { position: "top" | "bottom" }) {
         aria-hidden="true"
         className="relative w-full h-[180px] md:h-[250px] -mt-[68px] overflow-hidden pointer-events-none select-none"
       >
-        <div className="absolute inset-0 animate-wave-drift">
+        <div className="shader-surface absolute inset-0 animate-wave-drift">
           <Image
             src="/images/cover-fold-desk-v2.webp"
             alt=""
             width={1440}
             height={480}
             priority
-            className="hidden md:block w-full h-full object-cover object-center dark:opacity-75 dark:contrast-125"
+            className="hidden md:block w-full h-full object-cover object-center"
           />
           <Image
             src="/images/cover-fold-phone-v2.webp"
@@ -25,7 +25,7 @@ export function StippledWave({ position }: { position: "top" | "bottom" }) {
             width={780}
             height={400}
             priority
-            className="block md:hidden w-full h-full object-cover object-center dark:opacity-75 dark:contrast-125"
+            className="block md:hidden w-full h-full object-cover object-center"
           />
         </div>
         {/* Fade wave seamlessly into the shell surface */}
@@ -44,20 +44,20 @@ export function StippledWave({ position }: { position: "top" | "bottom" }) {
       aria-hidden="true"
       className="relative w-full h-[240px] md:h-[310px] overflow-hidden pointer-events-none select-none"
     >
-      <div className="absolute inset-0 rotate-180 scale-105 animate-wave-drift">
+      <div className="shader-surface absolute inset-0 rotate-180 scale-105 animate-wave-drift">
         <Image
           src="/images/cover-fold-desk-v2.webp"
           alt=""
           width={1440}
           height={480}
-          className="hidden md:block w-full h-full object-cover object-center dark:opacity-75 dark:contrast-125"
+          className="hidden md:block w-full h-full object-cover object-center"
         />
         <Image
           src="/images/cover-fold-phone-v2.webp"
           alt=""
           width={780}
           height={400}
-          className="block md:hidden w-full h-full object-cover object-center dark:opacity-75 dark:contrast-125"
+          className="block md:hidden w-full h-full object-cover object-center"
         />
       </div>
       {/* Top fade from shell into bottom wave */}
