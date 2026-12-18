@@ -47,16 +47,16 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/images/mahbub/profile.webp",
-        width: 1200,
-        height: 630,
+        url: "/images/mahbub/profile-photo.jpg",
+        width: 400,
+        height: 400,
         alt: "Mahbubur Rahman — Visual Designer & Artist",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    images: ["/images/mahbub/profile.webp"],
+    images: ["/images/mahbub/profile-photo.jpg"],
   },
 };
 

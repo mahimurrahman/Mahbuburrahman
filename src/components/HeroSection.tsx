@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { ArrowUpRight, Check, Copy, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { ArrowUpRight, Check, Copy, Mail, MapPin, MessageCircle, Phone, X } from "lucide-react";
 import { SITE_PROFILE } from "@/lib/data";
 
 function LinkedInIcon() {
@@ -37,11 +37,13 @@ function FacebookIcon() {
   );
 }
 
+type ContactMenu = "hire" | "mail" | "call" | null;
+
 export function HeroSection() {
   const [dhakaTime, setDhakaTime] = useState("Dhaka · BDT");
-  const [hireOpen, setHireOpen] = useState(false);
-  const [copiedEmail, setCopiedEmail] = useState(false);
-  const hireWrapRef = useRef<HTMLDivElement>(null);
+  const [openMenu, setOpenMenu] = useState<ContactMenu>(null);
+  const [copiedField, setCopiedField] = useState<"email" | "phone" | null>(null);
+  const contactWrapRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const update = () => {
@@ -64,14 +66,14 @@ export function HeroSection() {
   }, []);
 
   useEffect(() => {
-    if (!hireOpen) return;
+    if (!openMenu) return;
     const onDown = (e: MouseEvent) => {
-      if (hireWrapRef.current && !hireWrapRef.current.contains(e.target as Node)) {
-        setHireOpen(false);
+      if (contactWrapRef.current && !contactWrapRef.current.contains(e.target as Node)) {
+        setOpenMenu(null);
       }
     };
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setHireOpen(false);
+      if (e.key === "Escape") setOpenMenu(null);
     };
     window.addEventListener("mousedown", onDown);
     window.addEventListener("keydown", onKey);
@@ -79,16 +81,16 @@ export function HeroSection() {
       window.removeEventListener("mousedown", onDown);
       window.removeEventListener("keydown", onKey);
     };
-  }, [hireOpen]);
+  }, [openMenu]);
 
-  const handleCopyEmail = () => {
-    navigator.clipboard?.writeText(SITE_PROFILE.email).catch(() => {});
-    setCopiedEmail(true);
-    setTimeout(() => setCopiedEmail(false), 1600);
+  const handleCopy = (field: "email" | "phone", value: string) => {
+    navigator.clipboard?.writeText(value).catch(() => {});
+    setCopiedField(field);
+    setTimeout(() => setCopiedField(null), 1800);
   };
 
   return (
-    <section className="shell-inset pt-[20px] pb-[44px]">
+    <section className="relative z-30 shell-inset pt-[20px] pb-[44px]">
       {/* Profile Header */}
       <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-[14px]">
         <div className="flex items-start gap-[18px] md:gap-[20px]">
@@ -119,10 +121,7 @@ export function HeroSection() {
         {/* Availability + Live Dhaka Time */}
         <div className="flex md:flex-col items-center md:items-end justify-between gap-[8px] md:h-[96px] pt-[2px]">
           <div className="inline-flex items-center gap-[7px] text-[13px] font-medium text-[var(--text-primary)]">
-            <span
-              className="w-[6px] h-[6px] rounded-full bg-[#2c7a4b]"
-              aria-hidden="true"
-            />
+            <span className="w-[6px] h-[6px] rounded-full bg-[#2c7a4b]" aria-hidden="true" />
             <span>{SITE_PROFILE.availability}</span>
           </div>
           <div className="font-mono text-[12.5px] text-[var(--text-muted)] tabular-nums tracking-[-0.01em]">
@@ -142,65 +141,79 @@ export function HeroSection() {
         ))}
       </div>
 
-      {/* Contact & Hire me Popover */}
+      {/* Contact & Solid Popovers */}
       <div
+        ref={contactWrapRef}
         id="contact"
-        className="mt-[28px] flex flex-wrap items-center gap-[4px] sm:gap-[8px] animate-section-in"
+        className="relative z-40 mt-[28px] flex flex-wrap items-center gap-[4px] sm:gap-[8px] animate-section-in"
         style={{ animationDelay: "70ms" }}
       >
         <h2 className="sr-only">Contact</h2>
 
-        <div ref={hireWrapRef} className="relative">
+        {/* Hire me */}
+        <div className="relative">
           <button
             type="button"
-            aria-expanded={hireOpen}
+            aria-expanded={openMenu === "hire"}
             aria-controls="hire-me-popover"
-            onClick={() => setHireOpen((prev) => !prev)}
+            onClick={() => setOpenMenu((m) => (m === "hire" ? null : "hire"))}
             className="hire-pill inline-flex items-center gap-[6px] h-[36px] px-[14px] sm:px-[16px] text-[13.5px] font-medium cursor-pointer"
           >
             <span>Hire me</span>
             <ArrowUpRight className="w-[13.5px] h-[13.5px] transition-transform duration-200" aria-hidden="true" />
           </button>
 
-          {hireOpen && (
+          {openMenu === "hire" && (
             <div
               id="hire-me-popover"
               role="dialog"
               aria-labelledby="hire-title"
-              className="absolute left-0 top-[44px] z-30 w-[308px] sm:w-[336px] rounded-[12px] border border-[var(--border-strong)] bg-[var(--bg-shell)] p-[16px] shadow-[0_18px_44px_rgba(0,0,0,0.14)] origin-top-left animate-section-in"
+              className="absolute left-0 top-[44px] z-50 w-[308px] sm:w-[356px] rounded-[12px] border border-[var(--border-strong)] bg-[var(--bg-shell)] p-[15px] shadow-[0_20px_50px_rgba(0,0,0,0.22)] opacity-100"
             >
-              <h3 id="hire-title" className="text-[14.5px] font-medium text-[var(--text-primary)]">
-                Have a brand or illustration project?
-              </h3>
-              <p className="mt-[5px] text-[13px] leading-[1.5] text-[var(--text-secondary)]">
+              <div className="flex items-start justify-between gap-[10px]">
+                <h3 id="hire-title" className="text-[14.5px] font-medium text-[var(--text-primary)] leading-[1.3]">
+                  Have a brand or illustration project?
+                </h3>
+                <button
+                  type="button"
+                  aria-label="Close popover"
+                  onClick={() => setOpenMenu(null)}
+                  className="w-[24px] h-[24px] -mt-[2px] -mr-[2px] rounded-[6px] inline-flex items-center justify-center text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-subtle)] cursor-pointer shrink-0"
+                >
+                  <X className="w-[14px] h-[14px]" />
+                </button>
+              </div>
+              <p className="mt-[4px] text-[12.5px] leading-[1.5] text-[var(--text-secondary)]">
                 Available for brand identity, editorial print publications, Bangla typography, and bespoke illustration commissions.
               </p>
-              <div className="mt-[12px] flex flex-wrap items-center gap-[8px]">
+              <div className="mt-[11px] flex flex-wrap items-center gap-[6px]">
+                <a
+                  href={SITE_PROFILE.gmailComposeUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-[4px] h-[30px] px-[11px] rounded-full bg-[var(--text-primary)] text-[var(--bg-shell)] text-[12px] font-medium hover:opacity-90 transition-opacity"
+                >
+                  <span>Gmail</span>
+                  <ArrowUpRight className="w-[11.5px] h-[11.5px]" aria-hidden="true" />
+                </a>
                 <a
                   href={`mailto:${SITE_PROFILE.email}?subject=Project%20inquiry%20for%20Mahbubur%20Rahman`}
-                  className="inline-flex items-center gap-[5px] h-[32px] px-[12px] rounded-full bg-[var(--text-primary)] text-[var(--bg-shell)] text-[12.5px] font-medium hover:opacity-90 transition-opacity"
+                  className="inline-flex items-center gap-[4px] h-[30px] px-[10px] rounded-full border border-[var(--border-strong)] text-[12px] font-medium text-[var(--text-primary)] hover:bg-[var(--bg-subtle)] transition-colors"
                 >
-                  <span>Email me</span>
-                  <ArrowUpRight className="w-[12px] h-[12px]" aria-hidden="true" />
+                  <Mail className="w-[11.5px] h-[11.5px]" aria-hidden="true" />
+                  <span>Mail app</span>
                 </a>
                 <a
                   href={SITE_PROFILE.whatsappUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-[5px] h-[32px] px-[12px] rounded-full border border-[var(--border-strong)] text-[12.5px] font-medium text-[var(--text-primary)] hover:bg-[var(--bg-subtle)] transition-colors"
+                  className="inline-flex items-center gap-[4px] h-[30px] px-[10px] rounded-full border border-[var(--border-strong)] text-[12px] font-medium text-[var(--text-primary)] hover:bg-[var(--bg-subtle)] transition-colors"
                 >
-                  <MessageCircle className="w-[12.5px] h-[12.5px]" aria-hidden="true" />
+                  <MessageCircle className="w-[11.5px] h-[11.5px]" aria-hidden="true" />
                   <span>WhatsApp</span>
                 </a>
-                <button
-                  type="button"
-                  onClick={() => setHireOpen(false)}
-                  className="h-[32px] px-[10px] rounded-full text-[12.5px] text-[var(--text-muted)] hover:bg-[var(--bg-subtle)] cursor-pointer"
-                >
-                  Close
-                </button>
               </div>
-              <div className="mt-[12px] pt-[10px] border-t border-[var(--border-hairline)] space-y-[6px]">
+              <div className="mt-[11px] pt-[9px] border-t border-[var(--border-hairline)] space-y-[4px]">
                 <div className="flex items-center justify-between gap-[8px]">
                   <a
                     href={`mailto:${SITE_PROFILE.email}`}
@@ -210,42 +223,112 @@ export function HeroSection() {
                   </a>
                   <button
                     type="button"
-                    onClick={handleCopyEmail}
+                    onClick={() => handleCopy("email", SITE_PROFILE.email)}
                     aria-label="Copy email address"
-                    title="Copy email address"
-                    className="w-[28px] h-[28px] rounded-[6px] inline-flex items-center justify-center text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-subtle)] cursor-pointer shrink-0"
+                    className="h-[24px] px-[7px] rounded-[6px] inline-flex items-center gap-[4px] text-[11px] text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-subtle)] cursor-pointer shrink-0"
                   >
-                    {copiedEmail ? (
-                      <Check className="w-[13.5px] h-[13.5px] text-[#2c7a4b]" />
+                    {copiedField === "email" ? (
+                      <>
+                        <Check className="w-[12px] h-[12px] text-[#2c7a4b]" />
+                        <span className="text-[#2c7a4b]">Copied</span>
+                      </>
                     ) : (
-                      <Copy className="w-[13.5px] h-[13.5px]" />
+                      <>
+                        <Copy className="w-[12px] h-[12px]" />
+                        <span>Copy</span>
+                      </>
                     )}
                   </button>
                 </div>
                 <div className="flex items-center justify-between gap-[8px]">
                   <a
                     href={`tel:${SITE_PROFILE.phoneRaw}`}
-                    className="inline-flex items-center gap-[5px] font-mono text-[12px] text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+                    className="inline-flex items-center gap-[5px] font-mono text-[12px] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
                   >
                     <Phone className="w-[11.5px] h-[11.5px]" aria-hidden="true" />
                     <span>{SITE_PROFILE.phoneDisplay}</span>
                   </a>
+                  <button
+                    type="button"
+                    onClick={() => handleCopy("phone", SITE_PROFILE.phoneRaw)}
+                    aria-label="Copy phone number"
+                    className="h-[24px] px-[7px] rounded-[6px] inline-flex items-center gap-[4px] text-[11px] text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-subtle)] cursor-pointer shrink-0"
+                  >
+                    {copiedField === "phone" ? (
+                      <>
+                        <Check className="w-[12px] h-[12px] text-[#2c7a4b]" />
+                        <span className="text-[#2c7a4b]">Copied</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="w-[12px] h-[12px]" />
+                        <span>Copy</span>
+                      </>
+                    )}
+                  </button>
                 </div>
               </div>
             </div>
           )}
         </div>
 
-        {/* Verified Social & Direct Contact Links ONLY */}
+        {/* Social & Direct Contact Icons */}
         <div className="flex items-center gap-[2px] sm:gap-[4px] ml-[2px]">
-          <a
-            href={`mailto:${SITE_PROFILE.email}`}
-            aria-label="Email art.mahbub@gmail.com"
-            title="Email art.mahbub@gmail.com"
-            className="w-[32px] h-[32px] sm:w-[34px] sm:h-[34px] rounded-[8px] inline-flex items-center justify-center text-[var(--text-primary)] hover:bg-[rgba(20,20,20,0.08)] dark:hover:bg-[rgba(255,255,255,0.1)] transition-colors duration-200"
-          >
-            <Mail className="w-[15.5px] h-[15.5px]" />
-          </a>
+          <div className="relative">
+            <button
+              type="button"
+              aria-expanded={openMenu === "mail"}
+              aria-controls="mail-popover"
+              aria-label={`Email options for ${SITE_PROFILE.email}`}
+              title={`Email ${SITE_PROFILE.email}`}
+              onClick={() => setOpenMenu((m) => (m === "mail" ? null : "mail"))}
+              className="w-[32px] h-[32px] sm:w-[34px] sm:h-[34px] rounded-[8px] inline-flex items-center justify-center text-[var(--text-primary)] hover:bg-[rgba(20,20,20,0.08)] dark:hover:bg-[rgba(255,255,255,0.1)] transition-colors duration-200 cursor-pointer"
+            >
+              <Mail className="w-[15.5px] h-[15.5px]" />
+            </button>
+
+            {openMenu === "mail" && (
+              <div
+                id="mail-popover"
+                role="dialog"
+                aria-label="Email options"
+                className="absolute left-0 sm:left-auto sm:right-0 top-[42px] z-50 w-[256px] rounded-[12px] border border-[var(--border-strong)] bg-[var(--bg-shell)] p-[12px] shadow-[0_20px_50px_rgba(0,0,0,0.22)] opacity-100 space-y-[6px]"
+              >
+                <p className="text-[11.5px] font-mono text-[var(--text-muted)] px-[6px] truncate">
+                  {SITE_PROFILE.email}
+                </p>
+                <a
+                  href={SITE_PROFILE.gmailComposeUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="flex items-center justify-between w-full h-[34px] px-[10px] rounded-[8px] bg-[var(--text-primary)] text-[var(--bg-shell)] text-[12.5px] font-medium hover:opacity-90 transition-opacity"
+                >
+                  <span>Compose in Gmail</span>
+                  <ArrowUpRight className="w-[13px] h-[13px]" aria-hidden="true" />
+                </a>
+                <a
+                  href={`mailto:${SITE_PROFILE.email}?subject=Project%20inquiry%20for%20Mahbubur%20Rahman`}
+                  className="flex items-center justify-between w-full h-[32px] px-[10px] rounded-[8px] border border-[var(--border-hairline)] text-[12.5px] text-[var(--text-primary)] hover:bg-[var(--bg-subtle)] transition-colors"
+                >
+                  <span>Open default mail app</span>
+                  <Mail className="w-[12.5px] h-[12.5px] text-[var(--text-muted)]" aria-hidden="true" />
+                </a>
+                <button
+                  type="button"
+                  onClick={() => handleCopy("email", SITE_PROFILE.email)}
+                  className="flex items-center justify-between w-full h-[32px] px-[10px] rounded-[8px] border border-[var(--border-hairline)] text-[12.5px] text-[var(--text-primary)] hover:bg-[var(--bg-subtle)] transition-colors cursor-pointer"
+                >
+                  <span>{copiedField === "email" ? "Copied email!" : "Copy email address"}</span>
+                  {copiedField === "email" ? (
+                    <Check className="w-[13px] h-[13px] text-[#2c7a4b]" />
+                  ) : (
+                    <Copy className="w-[13px] h-[13px] text-[var(--text-muted)]" />
+                  )}
+                </button>
+              </div>
+            )}
+          </div>
+
           <a
             href="https://www.linkedin.com/in/mahbuburrahmanart/"
             target="_blank"
@@ -290,14 +373,60 @@ export function HeroSection() {
 
         <span className="h-[16px] w-[1px] bg-[var(--border-hairline)] mx-[2px]" aria-hidden="true" />
 
-        <a
-          href={`tel:${SITE_PROFILE.phoneRaw}`}
-          className="inline-flex items-center gap-[5px] h-[34px] px-[8px] sm:px-[10px] rounded-[8px] text-[13px] font-medium text-[var(--text-primary)] hover:bg-[rgba(20,20,20,0.08)] dark:hover:bg-[rgba(255,255,255,0.1)] transition-colors duration-200"
-        >
-          <Phone className="w-[13.5px] h-[13.5px] text-[var(--text-muted)]" aria-hidden="true" />
-          <span className="hidden sm:inline font-mono text-[12px]">{SITE_PROFILE.phoneDisplay}</span>
-          <span className="sm:hidden text-[12.5px]">Call</span>
-        </a>
+        <div className="relative">
+          <button
+            type="button"
+            aria-expanded={openMenu === "call"}
+            aria-controls="call-popover"
+            onClick={() => setOpenMenu((m) => (m === "call" ? null : "call"))}
+            className="inline-flex items-center gap-[5px] h-[34px] px-[8px] sm:px-[10px] rounded-[8px] text-[13px] font-medium text-[var(--text-primary)] hover:bg-[rgba(20,20,20,0.08)] dark:hover:bg-[rgba(255,255,255,0.1)] transition-colors duration-200 cursor-pointer"
+          >
+            <Phone className="w-[13.5px] h-[13.5px] text-[var(--text-muted)]" aria-hidden="true" />
+            <span className="hidden sm:inline font-mono text-[12px]">{SITE_PROFILE.phoneDisplay}</span>
+            <span className="sm:hidden text-[12.5px]">Call</span>
+          </button>
+
+          {openMenu === "call" && (
+            <div
+              id="call-popover"
+              role="dialog"
+              aria-label="Call and WhatsApp options"
+              className="absolute right-0 sm:left-0 top-[42px] z-50 w-[256px] rounded-[12px] border border-[var(--border-strong)] bg-[var(--bg-shell)] p-[12px] shadow-[0_20px_50px_rgba(0,0,0,0.22)] opacity-100 space-y-[6px]"
+            >
+              <p className="text-[11.5px] font-mono text-[var(--text-muted)] px-[6px]">
+                {SITE_PROFILE.phoneDisplay}
+              </p>
+              <a
+                href={SITE_PROFILE.whatsappUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="flex items-center justify-between w-full h-[34px] px-[10px] rounded-[8px] bg-[var(--text-primary)] text-[var(--bg-shell)] text-[12.5px] font-medium hover:opacity-90 transition-opacity"
+              >
+                <span>Message on WhatsApp</span>
+                <MessageCircle className="w-[13px] h-[13px]" aria-hidden="true" />
+              </a>
+              <a
+                href={`tel:${SITE_PROFILE.phoneRaw}`}
+                className="flex items-center justify-between w-full h-[32px] px-[10px] rounded-[8px] border border-[var(--border-hairline)] text-[12.5px] text-[var(--text-primary)] hover:bg-[var(--bg-subtle)] transition-colors"
+              >
+                <span>Call {SITE_PROFILE.phoneDisplay}</span>
+                <Phone className="w-[12.5px] h-[12.5px] text-[var(--text-muted)]" aria-hidden="true" />
+              </a>
+              <button
+                type="button"
+                onClick={() => handleCopy("phone", SITE_PROFILE.phoneRaw)}
+                className="flex items-center justify-between w-full h-[32px] px-[10px] rounded-[8px] border border-[var(--border-hairline)] text-[12.5px] text-[var(--text-primary)] hover:bg-[var(--bg-subtle)] transition-colors cursor-pointer"
+              >
+                <span>{copiedField === "phone" ? "Copied number!" : "Copy phone number"}</span>
+                {copiedField === "phone" ? (
+                  <Check className="w-[13px] h-[13px] text-[#2c7a4b]" />
+                ) : (
+                  <Copy className="w-[13px] h-[13px] text-[var(--text-muted)]" />
+                )}
+              </button>
+            </div>
+          )}
+        </div>
       </div>
     </section>
   );

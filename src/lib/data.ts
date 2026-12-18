@@ -85,10 +85,12 @@ export const SITE_PROFILE = {
   location: "Dhaka, Bangladesh",
   availability: "Available for projects",
   email: "art.mahbub@gmail.com",
+  gmailComposeUrl:
+    "https://mail.google.com/mail/?view=cm&fs=1&to=art.mahbub@gmail.com",
   phoneDisplay: "+880 1722-011440",
   phoneRaw: "+8801722011440",
   whatsappUrl: "https://wa.me/8801722011440",
-  avatar: "/images/mahbub/portrait-mark.webp",
+  avatar: "/images/mahbub/profile-photo.jpg",
   linkedinActivityUrl:
     "https://www.linkedin.com/in/mahbuburrahmanart/recent-activity/all/",
   about: [
@@ -121,32 +123,97 @@ export const SITE_PROFILE = {
   ],
   experience: [
     {
-      company: "Bank Asia PLC.",
-      role: "Visual Designer • Dhaka, Bangladesh",
-      period: "2017 – Present",
+      id: "bank-asia",
+      company: "Bank Asia Limited",
+      period: "Sep 2017 – Present · 9 yrs 4 mos",
+      employmentType: "Full-time",
+      logo: "/images/mahbub/logos/bank-asia.svg",
       monogram: "BA",
       accent: "#0054A6",
+      roles: [
+        {
+          title: "Brand communication Designer",
+          period: "Sep 2017 – Present · 9 yrs 4 mos",
+          location: "Bangladesh",
+        },
+        {
+          title: "Graphic Designer",
+          period: "Sep 2017 – Present · 9 yrs 4 mos",
+          location: "Bank Asia Tower, Dhaka 1215, Bangladesh",
+        },
+      ],
     },
     {
-      company: "graphicpeople",
-      role: "Visual / Graphic Designer • Banani, Dhaka",
-      period: "2013 – 2017",
+      id: "graphicpeople",
+      company: "GraphicPeople",
+      period: "Sep 2013 – Aug 2017 · 4 yrs",
+      employmentType: "Full-time",
+      logo: "/images/mahbub/logos/graphicpeople.svg",
       monogram: "gp",
       accent: "#1e1e1c",
+      roles: [
+        {
+          title: "Project Coordinator (Design)",
+          period: "Sep 2013 – Aug 2017 · 4 yrs",
+          location: "Banani, Dhaka 1213, Bangladesh",
+        },
+      ],
     },
     {
-      company: "Veritas",
-      role: "Designer • Banani, Dhaka",
-      period: "2010 – 2011",
+      id: "freelance-2013",
+      company: "Freelance",
+      period: "Apr 2013 – Aug 2013 · 5 mos",
+      employmentType: "Freelance",
+      logo: undefined,
+      monogram: "FL",
+      accent: "#5b6472",
+      roles: [
+        {
+          title: "Freelance Graphic Designer",
+          period: "Apr 2013 – Aug 2013 · 5 mos",
+          location: "Dhaka, Bangladesh",
+        },
+      ],
+    },
+    {
+      id: "freelance-2010",
+      company: "Freelance",
+      period: "Jan 2010 – Jun 2012 · 2 yrs 6 mos",
+      employmentType: "Freelance",
+      logo: undefined,
+      monogram: "FL",
+      accent: "#5b6472",
+      roles: [
+        {
+          title: "Freelance Graphic Designer",
+          period: "Jan 2010 – Jun 2012 · 2 yrs 6 mos",
+          location: "Dhaka, Bangladesh",
+        },
+      ],
+    },
+    {
+      id: "veritas",
+      company: "Veritas Pharmaceuticals Ltd",
+      period: "Jul 2010 – Mar 2011 · 9 mos",
+      employmentType: "Full-time",
+      logo: "/images/mahbub/logos/veritas.svg",
       monogram: "V",
       accent: "#3d3d38",
+      roles: [
+        {
+          title: "Graphic Designer",
+          period: "Jul 2010 – Mar 2011 · 9 mos",
+          location: "Banani, Dhaka 1213, Bangladesh",
+        },
+      ],
     },
   ],
   education: [
     {
       school: "University of Dhaka",
-      degree: "Dhaka, Bangladesh • Second Class",
+      degree: "Bachelor of Fine Arts (BFA), Oriental Art · Grade: Second class",
       period: "2005 – 2013",
+      logo: "/images/mahbub/logos/university-of-dhaka.svg",
       monogram: "DU",
     },
   ],

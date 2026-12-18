@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 64" fill="none">
+  <rect width="180" height="64" fill="#ffffff" />
+  <circle cx="113" cy="33" r="10" fill="#2ea8e0" opacity="0.24" />
+  <text
+    x="90"
+    y="39"
+    text-anchor="middle"
+    font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+    font-size="22.5"
+    font-weight="700"
+    letter-spacing="-0.8"
+    fill="#18181b"
+  >
+    graphic<tspan fill="#0c6694">p</tspan>eople
+  </text>
+</svg>
