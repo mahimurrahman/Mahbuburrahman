@@ -1,0 +1,321 @@
+@import "tailwindcss";
+
+:root {
+  --bg-page: #f6f6f4;
+  --bg-shell: #ffffff;
+  --bg-subtle: #f1f1ee;
+  --bg-card: #f6f6f4;
+  --bg-room: #efefef;
+  --bg-nav: rgba(255, 255, 255, 0.7);
+  --bg-nav-scrolled: rgba(255, 255, 255, 0.9);
+  --bg-pill: rgba(255, 255, 255, 0.52);
+  --bg-pill-hover: rgba(255, 255, 255, 0.86);
+  --text-primary: #141414;
+  --text-secondary: #5a5a56;
+  --text-muted: #767670;
+  --border-hairline: rgba(20, 20, 20, 0.08);
+  --border-strong: rgba(20, 20, 20, 0.14);
+  --accent-blue: #214fff;
+  --accent-green: #2c7a4b;
+  --ease-out-expo: cubic-bezier(0.19, 1, 0.22, 1);
+  --ease-out-ui: cubic-bezier(0.22, 1, 0.36, 1);
+  --shell-width: 880px;
+}
+
+html[data-theme="dark"] {
+  --bg-page: #000000;
+  --bg-shell: #0a0a0a;
+  --bg-subtle: #141414;
+  --bg-card: #121212;
+  --bg-room: #161618;
+  --bg-nav: rgba(10, 10, 10, 0.72);
+  --bg-nav-scrolled: rgba(10, 10, 10, 0.9);
+  --bg-pill: rgba(255, 255, 255, 0.08);
+  --bg-pill-hover: rgba(255, 255, 255, 0.16);
+  --text-primary: #f5f5f3;
+  --text-secondary: #a8a8a2;
+  --text-muted: #7c7c76;
+  --border-hairline: rgba(255, 255, 255, 0.1);
+  --border-strong: rgba(255, 255, 255, 0.18);
+  --accent-blue: #4c74ff;
+  --accent-green: #4ade80;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--bg-page);
+  color: var(--text-primary);
+  font-family: var(--font-satoshi), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  background: var(--bg-page);
+  color: var(--text-primary);
+  min-height: 100vh;
+}
+
+/* Ink-spread View Transition for Light / Dark Mode Toggle */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+  animation: theme-ink-spread 560ms var(--ease-out-expo) both;
+}
+
+@keyframes theme-ink-spread {
+  from {
+    clip-path: circle(0px at var(--theme-x, 50%) var(--theme-y, 34px));
+  }
+  to {
+    clip-path: circle(var(--theme-r, 1800px) at var(--theme-x, 50%) var(--theme-y, 34px));
+  }
+}
+
+/* Editorial 880px Shell */
+.editorial-shell {
+  width: 100%;
+  max-width: var(--shell-width);
+  margin: 0 auto;
+  background: var(--bg-shell);
+  border-left: 1px solid var(--border-hairline);
+  border-right: 1px solid var(--border-hairline);
+  min-height: 100vh;
+  position: relative;
+}
+
+.shell-inset {
+  padding-left: 40px;
+  padding-right: 40px;
+}
+
+@media (max-width: 767px) {
+  .editorial-shell {
+    border-left: none;
+    border-right: none;
+  }
+  .shell-inset {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+}
+
+/* Butterfly wing hover animation */
+@keyframes wing-left {
+  0%, 100% { transform: scaleX(1); }
+  40% { transform: scaleX(0.45); }
+  75% { transform: scaleX(1.06); }
+}
+
+@keyframes wing-right {
+  0%, 100% { transform: scaleX(1); }
+  40% { transform: scaleX(0.45); }
+  75% { transform: scaleX(1.06); }
+}
+
+.butterfly-mark .wing-left,
+.butterfly-mark .wing-right {
+  transform-box: fill-box;
+  transition: transform 640ms ease-out;
+}
+
+.butterfly-mark .wing-left {
+  transform-origin: right center;
+}
+
+.butterfly-mark .wing-right {
+  transform-origin: left center;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .brand-link:hover .butterfly-mark .wing-left {
+    animation: wing-left 640ms ease-out;
+  }
+  .brand-link:hover .butterfly-mark .wing-right {
+    animation: wing-right 640ms ease-out;
+  }
+}
+
+/* Entrance animations */
+@keyframes section-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes media-in {
+  from {
+    opacity: 0;
+    filter: blur(3px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0px);
+  }
+}
+
+@keyframes wave-drift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1.03);
+  }
+  50% {
+    transform: translate3d(-1.5%, 0, 0) scale(1.05);
+  }
+}
+
+@keyframes shimmer-sweep {
+  from {
+    transform: translateX(-75%);
+  }
+  to {
+    transform: translateX(75%);
+  }
+}
+
+.animate-section-in {
+  animation: section-in 450ms var(--ease-out-expo) both;
+}
+
+.animate-media-in {
+  animation: media-in 400ms var(--ease-out-expo) both;
+}
+
+.animate-wave-drift {
+  animation: wave-drift 52s ease-in-out infinite;
+}
+
+/* Scroll-triggered reveals: visible by default when JS is absent */
+html.js-reveal [data-reveal] {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+html.js-reveal [data-reveal][data-revealed="true"] {
+  animation: section-in 450ms var(--ease-out-expo) both;
+}
+
+/* Pointer-gated hover and active press micro-interactions */
+.press-scale {
+  transition: transform 160ms var(--ease-out-ui), background-color 180ms ease, color 180ms ease;
+}
+.press-scale:active {
+  transform: scale(0.96);
+}
+
+/* Hire me subtle rotating border highlight */
+.hire-pill {
+  position: relative;
+  border-radius: 9999px;
+  background: var(--bg-shell);
+  color: var(--text-primary);
+  border: 1px solid var(--border-strong);
+  transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease, transform 160ms var(--ease-out-ui);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hire-pill:hover {
+    background: var(--text-primary);
+    color: var(--bg-shell);
+    border-color: var(--text-primary);
+  }
+  .hire-pill:hover svg {
+    transform: translate(1.5px, -1.5px);
+  }
+}
+
+.hire-pill:active {
+  transform: scale(0.97);
+}
+
+/* Studio 3D perspective room for UI cards */
+.studio-room {
+  position: relative;
+  background: var(--bg-room);
+  overflow: hidden;
+  border-radius: 6px;
+}
+
+html[data-theme="dark"] .studio-room-grid {
+  opacity: 0.28;
+}
+
+/* Drawboard marquee track */
+@keyframes drawboard-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.drawboard-marquee-track {
+  display: flex;
+  gap: 16px;
+  width: max-content;
+  animation: drawboard-marquee 38s linear infinite;
+}
+
+.drawboard-marquee-track[data-paused="true"] {
+  animation-play-state: paused;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .drawboard-marquee-wrap:hover .drawboard-marquee-track {
+    animation-play-state: paused;
+  }
+}
+
+/* Hide scrollbars cleanly where used */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-section-in,
+  .animate-media-in,
+  .animate-wave-drift,
+  .drawboard-marquee-track,
+  html.js-reveal [data-reveal],
+  html.js-reveal [data-reveal][data-revealed="true"] {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+  ::view-transition-new(root) {
+    animation: none !important;
+  }
+}
+
+/* Focus ring consistency */
+:focus-visible {
+  outline: 2px solid var(--accent-blue);
+  outline-offset: 2px;
+}
