@@ -1,6 +1,7 @@
 "use client";
 
 import React, { createContext, useContext, useEffect, useState, useCallback, useSyncExternalStore } from "react";
+import { runInkThemeTransition } from "@/lib/theme-ink";
 
 type Theme = "light" | "dark";
 
@@ -58,27 +59,12 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const toggleTheme = useCallback(
-    () => {
-      const next: Theme = theme === "dark" ? "light" : "dark";
-      const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      const doc = document as Document & {
-        startViewTransition?: (cb: () => void) => { finished: Promise<void> };
-      };
-
-      if (!doc.startViewTransition || prefersReduced) {
-        applyTheme(next);
-        return;
-      }
-
-      document.documentElement.classList.add("switching-theme");
-      const vt = doc.startViewTransition(() => {
-        applyTheme(next);
-      });
-      vt.finished.finally(() => {
-        document.documentElement.classList.remove("switching-theme");
+    (origin?: { x: number; y: number }) => {
+      runInkThemeTransition(origin, (isDark) => {
+        applyTheme(isDark ? "dark" : "light");
       });
     },
-    [theme, applyTheme]
+    [applyTheme]
   );
 
   return (

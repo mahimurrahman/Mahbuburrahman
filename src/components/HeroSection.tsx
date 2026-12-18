@@ -40,7 +40,7 @@ function FacebookIcon() {
 type ContactMenu = "hire" | "mail" | "call" | null;
 
 export function HeroSection() {
-  const [dhakaTime, setDhakaTime] = useState("Dhaka · BDT");
+  const [dhakaTime, setDhakaTime] = useState("18:00:00");
   const [openMenu, setOpenMenu] = useState<ContactMenu>(null);
   const [copiedField, setCopiedField] = useState<"email" | "phone" | null>(null);
   const contactWrapRef = useRef<HTMLDivElement>(null);
@@ -55,9 +55,9 @@ export function HeroSection() {
           second: "2-digit",
           hour12: false,
         }).format(new Date());
-        setDhakaTime(`BDT ${formatted}`);
+        setDhakaTime(formatted);
       } catch {
-        setDhakaTime("Dhaka · BDT");
+        setDhakaTime("");
       }
     };
     update();
@@ -100,7 +100,7 @@ export function HeroSection() {
             width={100}
             height={100}
             priority
-            className="w-[80px] h-[80px] md:w-[96px] md:h-[96px] rounded-[4px] object-cover shrink-0 border border-[var(--border-hairline)] bg-white animate-media-in"
+            className="avatar-photo w-[80px] h-[80px] md:w-[96px] md:h-[96px] rounded-[4px] object-cover shrink-0 border border-[var(--border-hairline)] bg-white animate-media-in"
           />
           <div className="pt-[2px]">
             <div className="flex items-baseline gap-[8px] flex-wrap">
@@ -121,7 +121,7 @@ export function HeroSection() {
         {/* Availability + Live Dhaka Time */}
         <div className="flex md:flex-col items-center md:items-end justify-between gap-[8px] md:h-[96px] pt-[2px]">
           <div className="inline-flex items-center gap-[7px] text-[13px] font-medium text-[var(--text-primary)]">
-            <span className="w-[6px] h-[6px] rounded-full bg-[var(--accent-green)]" aria-hidden="true" />
+            <span data-availability-dot="" className="w-[6px] h-[6px] rounded-full bg-[var(--accent-green)]" aria-hidden="true" />
             <span>{SITE_PROFILE.availability}</span>
           </div>
           <div className="font-mono text-[12.5px] text-[var(--text-muted)] tabular-nums tracking-[-0.01em]">

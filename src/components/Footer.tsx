@@ -17,7 +17,7 @@ export function Footer({ showWave = true }: { showWave?: boolean }) {
             aria-hidden="true"
             className="relative w-full h-[260px] md:h-[340px] overflow-hidden pointer-events-none select-none"
           >
-            <div className="shader-surface absolute inset-0 -scale-y-100 scale-x-[1.03] opacity-55 dark:opacity-85">
+            <div className="shader-surface footer-wave-art absolute inset-0 -scale-y-100 scale-x-[1.03] opacity-55 dark:opacity-85">
               <img
                 src="/images/cover-fold-desk-v2.webp"
                 alt=""
